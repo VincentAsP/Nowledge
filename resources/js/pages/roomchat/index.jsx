@@ -1,4 +1,4 @@
-// resources/js/components/NowledgeApp.jsx
+// resources/js/components/pages/index.jsx
 import React, { useState, useEffect } from 'react';
 import Sidebar from "../../components/layouts/sidebar";
 import MainContent from "../../components/layouts/maincontent";
@@ -25,7 +25,7 @@ export default function NowledgeApp() {
         'Dampak AI pada Dosen',
         'Metodologi Kualitatif Kom',
         'Studi Literatur LIMS',
-        'ChatGPT identify predatory biomedical and dental journals?'
+        'ChatGPT identify'
       ]);
     }
   };
