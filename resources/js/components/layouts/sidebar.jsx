@@ -8,13 +8,9 @@ export default function Sidebar({ chatHistory, onNewChat, onSelectChat }) {
     <div className="fixed left-8 top-4 bottom-4 w-80 bg-slate-50/90 backdrop-blur-md flex flex-col shadow-2xl border border-slate-200 rounded-3xl overflow-hidden z-20">
       
       {/* Header */}
-      <div className="p-6">
-        <div className="mb-6 flex justify-center">
-          <img 
-            src="/Nowledge Ai.png" 
-            alt="Nowledge AI Logo" 
-            className="w-40 h-auto object-contain"
-          />
+      <div className="p-5 pt-1">
+        <div className="flex justify-center text-3xl font-bold font-poppins bg-gradient-to-l from-[#000814] via-blue-700 to-blue-500 bg-clip-text text-transparent p-4">
+          Nowledge AI
         </div>
         <button
           onClick={onNewChat}
