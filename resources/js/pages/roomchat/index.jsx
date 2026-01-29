@@ -1,8 +1,8 @@
 // resources/js/components/NowledgeApp.jsx
 import React, { useState, useEffect } from 'react';
-import Sidebar from './Sidebar';
-import MainContent from './MainContent';
-import ChatBar from './ChatBar';
+import Sidebar from "../../components/layouts/sidebar";
+import MainContent from "../../components/layouts/maincontent";
+import ChatBar from "../../components/layouts/chatbar";
 
 export default function NowledgeApp() {
   const [messages, setMessages] = useState([]);

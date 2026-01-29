@@ -5,12 +5,12 @@ import { MessageSquare, User, HelpCircle, Settings, LogOut } from 'lucide-react'
 // Tambahkan onSelectChat ke dalam props
 export default function Sidebar({ chatHistory, onNewChat, onSelectChat }) {
   return (
-    <div className="fixed left-8 top-4 bottom-4 w-80 bg-slate-50/90 backdrop-blur-md flex flex-col shadow-2xl border border-slate-200 rounded-3xl overflow-hidden z-20">
+    <div className="fixed left-10 top-6 bottom-10 w-80 bg-slate-50/90 backdrop-blur-md flex flex-col shadow-2xl border border-slate-200 rounded-3xl overflow-hidden z-20">
       
       {/* Header */}
       <div className="p-5 pt-1">
         <div className="flex justify-center text-3xl font-bold font-poppins bg-gradient-to-l from-[#000814] via-blue-700 to-blue-500 bg-clip-text text-transparent p-4">
-          Nowledge AI
+          Nowledge
         </div>
         <button
           onClick={onNewChat}
@@ -22,7 +22,7 @@ export default function Sidebar({ chatHistory, onNewChat, onSelectChat }) {
 
       {/* Chat History */}
       <div className="flex-1 overflow-y-auto px-4 custom-scrollbar">
-        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2 font-poppins">
+        <h3 className="text-xs text-slate-400 text-8xl tracking-widest mb-1 px-2 font-poppins">
           History Chat
         </h3>        
         <div className="space-y-2">

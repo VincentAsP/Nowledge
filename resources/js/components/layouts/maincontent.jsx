@@ -21,7 +21,7 @@ export default function MainContent({ messages }) {
         {messages.length === 0 ? (
           <div className="text-center max-w-3xl">
             <h1 className="text-8xl font-bold font-poppins bg-gradient-to-l from-[#000814] via-blue-700 to-blue-500 bg-clip-text text-transparent p-8">
-              Nowledge AI
+              Nowledge
             </h1>
             <p className="text-slate-500 text-lg font-poppins font-medium">
               Start a conversation by typing a message below

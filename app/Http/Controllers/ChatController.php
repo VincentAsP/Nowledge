@@ -118,7 +118,7 @@ class ChatController extends Controller
             'messages' => [
                 [
                     'role' => 'system',
-                    'content' => 'You are Nowledge AI, a helpful assistant.'
+                    'content' => 'You are Nowledge, a helpful assistant.'
                 ],
                 [
                     'role' => 'user',
