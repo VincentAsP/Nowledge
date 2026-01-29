@@ -9,7 +9,7 @@ export default function NowledgeApp() {
   const [chatHistory, setChatHistory] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Load chat history from Laravel API
+  // Load chat history saat komponen dimuat
   useEffect(() => {
     fetchChatHistory();
   }, []);
@@ -20,112 +20,80 @@ export default function NowledgeApp() {
       const data = await response.json();
       setChatHistory(data);
     } catch (error) {
-      console.error('Error fetching chat history:', error);
-      // Fallback to default data
+      // Fallback data jika API Laravel belum siap
       setChatHistory([
         'Dampak AI pada Dosen',
         'Metodologi Kualitatif Kom',
-        'Lorem Ipsum Dolor Sit Am',
-        'Lorem Ipsum Dolor Sit Am',
-        'Lorem Ipsum Dolor Sit Am',
-        'Lorem Ipsum Dolor Sit Am'
+        'Studi Literatur LIMS',
+        'ChatGPT identify predatory biomedical and dental journals?'
       ]);
     }
   };
 
-  const handleSelectChat = async (chatTitle) => {
-    setLoading(true);
-    try {
-      // Ambil data percakapan berdasarkan judul/ID dari API
-      const response = await fetch(`/api/chat/details?title=${encodeURIComponent(chatTitle)}`);
-      const data = await response.json();
-      
-      // Update state messages dengan data dari database
-      setMessages(data.messages); 
-    } catch (error) {
-      console.error('Error fetching chat details:', error);
-      // Contoh fallback jika API belum siap
-      setMessages([
-        { sender: 'user', text: `Menampilkan history: ${chatTitle}` },
-        { sender: 'ai', text: 'Ini adalah pesan lama yang diambil dari database.' }
-      ]);
-    } finally {
-      setLoading(false);
-    }
+  const handleSelectChat = (chatTitle) => {
+    // Simulasi membuka chat history
+    setMessages([
+      { sender: 'user', text: `Menampilkan history: ${chatTitle}` },
+      { sender: 'ai', text: 'Ini adalah hasil pencarian lama yang disimpan di database.' }
+    ]);
   };
 
-  const handleNewChat = async () => {
+  const handleNewChat = () => {
     setMessages([]);
-    // Optional: Call API to create new chat session
-    try {
-      await fetch('/api/chat/new', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-        }
-      });
-    } catch (error) {
-      console.error('Error creating new chat:', error);
-    }
   };
 
-  const handleSendMessage = async (messageText) => {
-    const userMessage = {
-      sender: 'user',
-      text: messageText
-    };
-    
-    setMessages(prev => [...prev, userMessage]);
+  /**
+   * LOGIKA UTAMA: Kirim pesan dan munculkan Jurnal
+   * @param {string} messageText - Teks dari input chat
+   * @param {array} filters - Daftar filter yang dipilih user
+   */
+  const handleSendMessage = (messageText, filters) => {
+    // 1. Tambahkan pesan user ke UI
+    setMessages(prev => [...prev, { sender: 'user', text: messageText }]);
     setLoading(true);
 
-    try {
-      // Send message to Laravel backend
-      const response = await fetch('/api/chat/send', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-        },
-        body: JSON.stringify({
-          message: messageText
-        })
-      });
-
-      const data = await response.json();
-      
-      const aiMessage = {
-        sender: 'ai',
-        text: data.response || 'Sorry, I could not process your request.'
+    // 2. Simulasi loading lalu tampilkan hasil jurnal sesuai foto referensi
+    setTimeout(() => {
+      const journalResponse = {
+        type: 'journal', // Trigger MainContent untuk merender JournalCard
+        data: {
+          id: messages.filter(m => m.type === 'journal').length + 1,
+          title: "Data collection and quality challenges in deep learning: a data-centric AI perspective",
+          takeaway: "Data collection and quality are crucial for deep learning, with data validation, cleaning, and integration techniques playing a crucial role in improving performance and addressing bias and fairness issues.",
+          year: 2021,
+          citations: 430,
+          author: "Steven Euijong Whang et al.",
+        }
       };
       
-      setMessages(prev => [...prev, aiMessage]);
-    } catch (error) {
-      console.error('Error sending message:', error);
-      
-      // Fallback response
-      const aiMessage = {
-        sender: 'ai',
-        text: 'Sorry, there was an error connecting to the server.'
-      };
-      setMessages(prev => [...prev, aiMessage]);
-    } finally {
+      setMessages(prev => [...prev, journalResponse]);
       setLoading(false);
-    }
+    }, 1000);
   };
 
   return (
-    
-    <div className="flex h-full overflow-hidden bg-gray-50">
+    // Background dasar biru muda agar selaras dengan sidebar melayang
+    <div className="flex h-screen w-full overflow-hidden bg-[#BBDEFB] font-poppins">
+      
+      {/* Sidebar Melayang di sisi kiri (w-80) */}
       <Sidebar 
         chatHistory={chatHistory}
         onSelectChat={handleSelectChat} 
         onNewChat={handleNewChat}
       />
 
-      <div className="flex-1 flex flex-col relative">
-        <MainContent messages={messages} />
-        <ChatBar onSendMessage={handleSendMessage} />
+      {/* Area Konten Utama */}
+      <div className="flex-1 flex flex-col relative h-full">
+        {/* MainContent merender gelembung chat atau JournalCard */}
+        <MainContent messages={messages} isLoading={loading} />
+        
+        {/* ChatBar dengan fitur transisi posisi.
+            isNewChat akan 'true' jika belum ada pesan, membuat ChatBar berada di tengah
+        */}
+        <ChatBar 
+          onSendMessage={handleSendMessage} 
+          isNewChat={messages.length === 0} 
+        />
       </div>
     </div>
   );
